@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR Telegram Mini App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📸 OCR Сервис</h1>
+            <p>Загрузите изображение для распознавания текста</p>
+        </header>
+
+        <main>
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="fileInput" accept="image/jpeg,image/jpg,image/png" hidden>
+                <div class="upload-icon">📁</div>
+                <p>Нажмите для выбора изображения</p>
+                <small>JPG, JPEG или PNG (макс. 10MB)</small>
+            </div>
+
+            <div id="preview" class="preview hidden">
+                <img id="previewImage" src="" alt="Preview">
+            </div>
+
+            <button id="processBtn" class="btn primary-btn hidden">
+                Распознать текст
+            </button>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Обрабатываем изображение...</p>
+            </div>
+
+            <div id="result" class="result hidden">
+                <h3>Распознанный текст:</h3>
+                <textarea id="resultText" readonly></textarea>
+                <div class="actions">
+                    <button id="copyBtn" class="btn">Копировать</button>
+                    <button id="newBtn" class="btn">Новое фото</button>
+                </div>
+            </div>
+
+            <div id="error" class="error hidden">
+                <p id="errorMessage"></p>
+                <button id="retryBtn" class="btn">Попробовать снова</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
